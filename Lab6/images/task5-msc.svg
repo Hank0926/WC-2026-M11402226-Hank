@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="990" viewBox="0 0 960 990" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+  </defs>
+  <rect width="960" height="990" fill="#ffffff"/>
+
+  <text x="480" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">Lab 6 — NTN Initial Access MSC (OAI nrUE ↔ gNB via transparent LEO)</text>
+
+  <!-- Lifeline heads -->
+  <rect x="150" y="56" width="140" height="40" rx="6" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+  <text x="220" y="82" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a3d7c">UE</text>
+  <rect x="670" y="56" width="140" height="40" rx="6" fill="#fdecea" stroke="#c5221f" stroke-width="2"/>
+  <text x="740" y="82" text-anchor="middle" font-size="18" font-weight="bold" fill="#7a1512">gNB (PCI 0)</text>
+
+  <!-- Lifelines -->
+  <line x1="220" y1="96" x2="220" y2="950" stroke="#1a73e8" stroke-width="2" stroke-dasharray="6,5"/>
+  <line x1="740" y1="96" x2="740" y2="950" stroke="#c5221f" stroke-width="2" stroke-dasharray="6,5"/>
+
+  <!-- LEO channel note (over UE and gNB) -->
+  <rect x="150" y="108" width="660" height="50" rx="4" fill="#e6f4ea" stroke="#188038"/>
+  <text x="480" y="128" text-anchor="middle" font-size="13" fill="#0d5223">LEO channel SAT_LEO_TRANS, orbit 600 km (UE log 44) · prop_delay 20 ms (UE log 51)</text>
+  <text x="480" y="148" text-anchor="middle" font-size="13" fill="#0d5223">First DL delay 18.85 ms, Doppler SAT→UE 57.34 kHz (UE log 71)</text>
+
+  <!-- State: RRC_IDLE -->
+  <rect x="40" y="172" width="160" height="30" rx="15" fill="#fff4e5" stroke="#e37400" stroke-width="2"/>
+  <text x="120" y="192" text-anchor="middle" font-size="14" font-weight="bold" fill="#8a4500">RRC_IDLE</text>
+
+  <!-- Cell search -->
+  <rect x="232" y="172" width="400" height="30" rx="4" fill="#f1f3f4" stroke="#9aa0a6"/>
+  <text x="242" y="192" font-size="13" fill="#333">Cell search: Initial sync successful, PCI 0 (UE log 82)</text>
+
+  <!-- 1. MIB -->
+  <line x1="740" y1="240" x2="222" y2="240" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="480" y="232" text-anchor="middle" font-size="14" font-weight="bold">① MIB  (BCCH-BCH / BCH, frame 1)</text>
+  <text x="480" y="257" text-anchor="middle" font-size="13" fill="#555">SFN, SCS 15 kHz and CORESET#0 / SearchSpace#0 so the UE can locate SIB1</text>
+
+  <!-- 2. SIB1 -->
+  <line x1="740" y1="300" x2="222" y2="300" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="480" y="292" text-anchor="middle" font-size="14" font-weight="bold">② SIB1  (BCCH-DL-SCH, SI-RNTI, frame 2, UE log 89)</text>
+  <text x="480" y="317" text-anchor="middle" font-size="13" fill="#555">PLMN 001/01, TAC 1, SIB19 scheduling and rach-ConfigCommon</text>
+
+  <!-- 3. SIB19 -->
+  <line x1="740" y1="360" x2="222" y2="360" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="480" y="352" text-anchor="middle" font-size="14" font-weight="bold">③ SIB19  ntn-Config-r17  (BCCH-DL-SCH, frame 18, UE log 97)</text>
+  <text x="480" y="377" text-anchor="middle" font-size="13" fill="#555">Ephemeris, ta-Common, ta-CommonDrift, cellSpecificKoffset 40, validity 5 s</text>
+
+  <!-- NTN pre-compensation note -->
+  <rect x="232" y="392" width="496" height="48" rx="4" fill="#f3e8fd" stroke="#8430ce"/>
+  <text x="480" y="411" text-anchor="middle" font-size="13" fill="#4a1a7a">NTN pre-compensation (UE log 103): k_offset 40 ms,</text>
+  <text x="480" y="430" text-anchor="middle" font-size="13" fill="#4a1a7a">timing_advance_ntn 289130 samples ≈ 37.65 ms, DL/UL Doppler 57.34 / 37.21 kHz</text>
+
+  <!-- 4. Msg1 attempt 1 (no RAR) -->
+  <line x1="220" y1="485" x2="666" y2="485" stroke="#888" stroke-width="2" stroke-dasharray="8,5"/>
+  <text x="674" y="492" font-size="20" font-weight="bold" fill="#c5221f">✕</text>
+  <text x="480" y="477" text-anchor="middle" font-size="14" font-weight="bold" fill="#555">④ Msg1: PRACH preamble 34  (113.4, UE log 107)</text>
+  <text x="480" y="502" text-anchor="middle" font-size="13" fill="#555">No RAR: response window expired (UE log 108), so the UE retries</text>
+
+  <!-- 5. Msg1 attempt 2 -->
+  <line x1="220" y1="545" x2="738" y2="545" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="480" y="537" text-anchor="middle" font-size="14" font-weight="bold">⑤ Msg1: PRACH preamble 13  (127.4, UE log 111, frame 7037)</text>
+  <text x="480" y="562" text-anchor="middle" font-size="13" fill="#555">Detected by the gNB (RAPID 13, attempt 0)</text>
+
+  <!-- 6. Msg2 RAR -->
+  <line x1="740" y1="605" x2="222" y2="605" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="480" y="597" text-anchor="middle" font-size="14" font-weight="bold">⑥ Msg2: RAR  (128.1, frame 7038, UE log 115)</text>
+  <text x="480" y="622" text-anchor="middle" font-size="13" fill="#555">RA-RNTI 0x41, RAPID 13, TA 1, Temporary C-RNTI 0xf782, Msg3 UL grant</text>
+
+  <!-- K_offset note -->
+  <rect x="232" y="636" width="496" height="28" rx="4" fill="#f1f3f4" stroke="#9aa0a6"/>
+  <text x="480" y="655" text-anchor="middle" font-size="13" fill="#333">Msg3 at n + K2 + Δ + K_offset: 128.1 → 132.9 = 48 slots (K_offset = 40)</text>
+
+  <!-- 7. Msg3 -->
+  <line x1="220" y1="705" x2="738" y2="705" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="480" y="697" text-anchor="middle" font-size="14" font-weight="bold">⑦ Msg3: RRCSetupRequest  (UL-CCCH / SRB0, frame 7045, UE log 116)</text>
+  <text x="480" y="722" text-anchor="middle" font-size="13" fill="#555">132.9, RNTI 0xf782, randomValue, establishmentCause mo-Signalling</text>
+
+  <!-- 8. Msg4 -->
+  <line x1="740" y1="765" x2="222" y2="765" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="480" y="757" text-anchor="middle" font-size="14" font-weight="bold">⑧ Msg4: Contention Resolution + RRCSetup  (DL-CCCH, frame 7046)</text>
+  <text x="480" y="782" text-anchor="middle" font-size="13" fill="#555">Echoes the Msg3 identity, adds SRB1 + masterCellGroup (UE log 117–118)</text>
+
+  <!-- State: RRC_CONNECTED (UE) -->
+  <rect x="30" y="800" width="180" height="30" rx="15" fill="#e6f4ea" stroke="#188038" stroke-width="2"/>
+  <text x="120" y="820" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d5223">RRC_CONNECTED</text>
+  <text x="232" y="820" font-size="13" fill="#333">State = NR_RRC_CONNECTED (UE log 121)</text>
+
+  <!-- 9. RRCSetupComplete -->
+  <line x1="220" y1="870" x2="738" y2="870" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="480" y="862" text-anchor="middle" font-size="14" font-weight="bold">⑨ RRCSetupComplete  (UL-DCCH / SRB1, frame 7060, UE log 123)</text>
+  <text x="480" y="887" text-anchor="middle" font-size="13" fill="#555">Transaction ID 1, carries the NAS Registration Request</text>
+
+  <!-- State: RRC_CONNECTED (gNB) -->
+  <rect x="756" y="902" width="190" height="40" rx="15" fill="#e6f4ea" stroke="#188038" stroke-width="2"/>
+  <text x="851" y="919" text-anchor="middle" font-size="13" font-weight="bold" fill="#0d5223">RRC_CONNECTED reached</text>
+  <text x="851" y="935" text-anchor="middle" font-size="12" fill="#0d5223">(gNB log 320)</text>
+
+  <text x="480" y="975" text-anchor="middle" font-size="12" fill="#777">RNTI 0xf782 (63362) is used from Msg2 onward · NAS Registration (outside this lab) follows after this point</text>
+</svg>
