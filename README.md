@@ -50,3 +50,12 @@
      -  In Lab 1, you observed UE registration with the 5GC and the establishment of data service. This lab moves the observation point earlier: before registering with the Core network, how does a UE find a gNB, obtain cell system information, perform Random Access, and finally establish an RRC connection?
   - delivery: [Lab 5](Lab5/Lab5.md).
   - Vote TOP3：
+
+- **LAB6: NTN Initial Access and RRC Connection Setup**
+  - Assignment Information: [Lab6](https://github.com/zongyi0311/WC-course-2026/blob/main/Lab6/Lab6.md)
+  - **Deadline : 12:00, Nov. 31**
+  - Goal: 
+     - Understand the purpose of F1 handover.
+     - Trace a successful UE move from the source DU to the target DU using logs and PCAP evidence.
+  - delivery: [Lab 6](Lab6/Lab6.md).
+  - Vote TOP3：
