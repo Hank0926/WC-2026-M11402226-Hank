@@ -7,19 +7,6 @@ title: 'Lab 7: O-RAN Near-RT RIC and xApp'
 
 In the earlier labs, I connected a UE, a gNB, and the 5G Core. In this lab, I added the O-RAN control plane: the OAI gNB runs an **E2 Agent** that connects to the FlexRIC **Near-RT RIC** over E2, and xApps connect to the RIC over **E42**. I then used a KPM xApp to subscribe to E2SM-KPM measurements and observed how the reported values follow the traffic direction (Idle → DL → UL).
 
-I built OAI with `--build-e2`, built and installed FlexRIC (gcc 13.3, Ubuntu 24.04), and added the `e2_agent` block to `gnb.sa.band78.106prb.rfsim.conf`. All components ran on the same host, and the logs below come from the same session (copies in [`Material/`](Material)). In the rest of this report, I refer to them by the names used in the lab guide (`ric.log`, `gnb.log`, …):
-
-| File | Content |
-| --- | --- |
-| [`Lab7-ric.log`](Material/Lab7-ric.log) (`ric.log`) | Near-RT RIC: E2 Setup reception, accepted RAN Functions, E42 and subscription events |
-| [`Lab7-gnb.log`](Material/Lab7-gnb.log) (`gnb.log`) | gNB: E2 Agent initialization, E2 Setup tx/rx, subscription rx |
-| [`Lab7-xapp-hw.log`](Material/Lab7-xapp-hw.log) (`xapp-hw.log`) | Hello World xApp: E42 Setup and E2 node discovery |
-| [`Lab7-xapp-kpm.log`](Material/Lab7-xapp-kpm.log) (`xapp-kpm.log`) | KPM xApp: subscription and 200 KPM indications over 100 s |
-
-The gNB command was the one in the lab guide, except that the PLMN, TAC, and AMF address were overridden to match my local OAI CN5G (`--gNBs.[0].plmn_list.[0].mcc 001`, `mnc 01`, `tracking_area_code 1`, AMF `192.168.70.132`, gNB `192.168.70.129`). In this OAI version, list elements need the `[0]` index on the command line. The UE used `-C 3319680000` from the gNB log (line 45) and `--uicc0.imsi 001010000000001`, a subscriber in my Core database. The gNB completed NG Setup (`Received NGSetupResponse from AMF`, gnb.log line 96), and the UE received a PDU session with `oaitun_ue1` = **10.0.0.2**. The iperf3 server ran in `oai-ext-dn` at **192.168.70.135**.
-
-All values, line numbers, and report numbers below come from my own run.
-
 
 ## Task 1 — E2 Setup and gNB Identity
 
