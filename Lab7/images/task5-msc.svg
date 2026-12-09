@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1080" viewBox="0 0 1000 1080" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c5221f"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="1080" fill="#ffffff"/>
+
+  <text x="500" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">Lab 7 — E2 / E42 Setup, KPM Subscription and Indication MSC</text>
+
+  <!-- Lifeline heads -->
+  <rect x="90" y="56" width="160" height="40" rx="6" fill="#e6f4ea" stroke="#188038" stroke-width="2"/>
+  <text x="170" y="82" text-anchor="middle" font-size="17" font-weight="bold" fill="#0d5223">KPM xApp</text>
+  <rect x="420" y="56" width="160" height="40" rx="6" fill="#fef7e0" stroke="#e37400" stroke-width="2"/>
+  <text x="500" y="82" text-anchor="middle" font-size="17" font-weight="bold" fill="#7a3e00">Near-RT RIC</text>
+  <rect x="750" y="56" width="160" height="40" rx="6" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+  <text x="830" y="82" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a3d7c">gNB (E2 Agent)</text>
+
+  <!-- Interface labels -->
+  <text x="335" y="112" text-anchor="middle" font-size="12" fill="#555">E42 (port 36422)</text>
+  <text x="665" y="112" text-anchor="middle" font-size="12" fill="#555">E2 (port 36421)</text>
+
+  <!-- Lifelines -->
+  <line x1="170" y1="96" x2="170" y2="1050" stroke="#188038" stroke-width="2" stroke-dasharray="6,5"/>
+  <line x1="500" y1="96" x2="500" y2="1050" stroke="#e37400" stroke-width="2" stroke-dasharray="6,5"/>
+  <line x1="830" y1="96" x2="830" y2="1050" stroke="#1a73e8" stroke-width="2" stroke-dasharray="6,5"/>
+
+  <!-- 1 E2 Setup Request -->
+  <line x1="830" y1="145" x2="503" y2="145" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="665" y="137" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">① E2 Setup Request</text>
+  <text x="665" y="161" text-anchor="middle" font-size="11.5" fill="#555">gnb.log 171 (tx) · ric.log 17 (rx): PLMN 00101, Node ID 3584</text>
+
+  <!-- Note accept -->
+  <rect x="395" y="173" width="300" height="40" rx="4" fill="#fff8e1" stroke="#e37400"/>
+  <text x="545" y="190" text-anchor="middle" font-size="12" fill="#5c3100">Accept RAN Functions 2 (KPM), 3 (RC), 4,</text>
+  <text x="545" y="205" text-anchor="middle" font-size="12" fill="#5c3100">142–146, 148 — ric.log 18–26</text>
+
+  <!-- 2 E2 Setup Response -->
+  <line x1="500" y1="245" x2="827" y2="245" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="665" y="237" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">② E2 Setup Response</text>
+  <text x="665" y="261" text-anchor="middle" font-size="11.5" fill="#555">gnb.log 172 (rx), Transaction ID 0 (gnb.log 173)</text>
+
+  <!-- 3 E42 Setup Request -->
+  <line x1="170" y1="310" x2="497" y2="310" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="335" y="302" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">③ E42 Setup Request</text>
+  <text x="335" y="326" text-anchor="middle" font-size="11.5" fill="#555">xapp-kpm.log 25 (tx) · ric.log 41 (rx)</text>
+
+  <!-- 4 E42 Setup Response -->
+  <line x1="500" y1="370" x2="173" y2="370" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="335" y="362" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">④ E42 Setup Response</text>
+  <text x="335" y="386" text-anchor="middle" font-size="11.5" fill="#555">ric.log 42 (tx) · xapp-kpm.log 26 (rx), 1 E2 node (line 28)</text>
+
+  <!-- 5 Subscription Request -->
+  <line x1="170" y1="435" x2="497" y2="435" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="335" y="427" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">⑤ RIC Subscription Request</text>
+  <text x="335" y="451" text-anchor="middle" font-size="11.5" fill="#555">RAN_FUNC_ID 2, RIC_REQ_ID 1 &amp; 2</text>
+  <text x="335" y="465" text-anchor="middle" font-size="11.5" fill="#555">xapp-kpm.log 29, 32 (tx) · ric.log 44, 45</text>
+
+  <line x1="500" y1="495" x2="827" y2="495" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="665" y="487" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">⑤ RIC Subscription Request (E2)</text>
+  <text x="665" y="511" text-anchor="middle" font-size="11.5" fill="#555">RAN_FUNC_ID 2, RIC_REQ_ID 1023 / 1024</text>
+  <text x="665" y="525" text-anchor="middle" font-size="11.5" fill="#555">gnb.log 28859, 28861 (rx)</text>
+
+  <!-- 6 Subscription Response -->
+  <line x1="830" y1="560" x2="503" y2="560" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="665" y="552" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">⑥ RIC Subscription Response (E2)</text>
+  <text x="665" y="576" text-anchor="middle" font-size="11.5" fill="#555">not printed by gNB / RIC; delivered as shown by xapp-kpm.log 30, 33</text>
+
+  <line x1="500" y1="610" x2="173" y2="610" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="335" y="602" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">⑥ RIC Subscription Response</text>
+  <text x="335" y="626" text-anchor="middle" font-size="11.5" fill="#555">xapp-kpm.log 30, 33 (rx), "Successfully subscribed"</text>
+
+  <!-- 7 Loop -->
+  <rect x="60" y="648" width="880" height="172" rx="4" fill="none" stroke="#666" stroke-width="1.5"/>
+  <rect x="60" y="648" width="70" height="22" fill="#eeeeee" stroke="#666" stroke-width="1.5"/>
+  <text x="95" y="664" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">loop</text>
+  <text x="140" y="664" font-size="12" fill="#333">[every 1000 ms (period_ms = 1000), 200 indications in 100 s]</text>
+
+  <line x1="830" y1="705" x2="503" y2="705" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="665" y="697" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">⑦ RIC Indication (KPM report)</text>
+  <text x="665" y="721" text-anchor="middle" font-size="11.5" fill="#555">E2SM-KPM, measured at the gNB</text>
+
+  <line x1="500" y1="755" x2="173" y2="755" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="335" y="747" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">⑦ RIC Indication (KPM report)</text>
+  <text x="335" y="771" text-anchor="middle" font-size="11.5" fill="#555">xapp-kpm.log 36 (#1) … 11187 (#200)</text>
+
+  <rect x="90" y="784" width="820" height="26" rx="4" fill="#f1f3f4" stroke="#999"/>
+  <text x="500" y="802" text-anchor="middle" font-size="12" fill="#333">UE-level reports: Idle #1–#31 · DL (iperf3 -R) #33–#91 · UL (iperf3) #127–#185 · Idle #189–#199</text>
+
+  <!-- 8 RIC Control (absent) -->
+  <line x1="170" y1="870" x2="497" y2="870" stroke="#c5221f" stroke-width="2" stroke-dasharray="8,6" marker-end="url(#ahr)"/>
+  <line x1="500" y1="870" x2="827" y2="870" stroke="#c5221f" stroke-width="2" stroke-dasharray="8,6" marker-end="url(#ahr)"/>
+  <text x="500" y="860" text-anchor="middle" font-size="14" font-weight="bold" fill="#c5221f">✕ RIC Control Request — NOT observed in this run</text>
+  <rect x="200" y="882" width="600" height="40" rx="4" fill="#fdecea" stroke="#c5221f"/>
+  <text x="500" y="899" text-anchor="middle" font-size="12" fill="#7a1512">0 matches of "CONTROL" in ric.log, gnb.log, xapp-hw.log, xapp-kpm.log</text>
+  <text x="500" y="914" text-anchor="middle" font-size="12" fill="#7a1512">no RIC Control Request / Ack → the gNB scheduler was never changed</text>
+
+  <!-- 9 Subscription Delete -->
+  <line x1="170" y1="965" x2="497" y2="965" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="500" y1="965" x2="827" y2="965" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="500" y="957" text-anchor="middle" font-size="13" fill="#333">RIC Subscription Delete Request (end of the 100 s run)</text>
+  <text x="335" y="981" text-anchor="middle" font-size="11.5" fill="#555">xapp-kpm.log 11185, 11258 (tx) · ric.log 46–50</text>
+  <text x="665" y="981" text-anchor="middle" font-size="11.5" fill="#555">gnb.log 31387, 31388 (rx)</text>
+
+  <line x1="500" y1="1020" x2="173" y2="1020" stroke="#222" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="335" y="1012" text-anchor="middle" font-size="13" fill="#333">Subscription Delete Response</text>
+  <text x="335" y="1036" text-anchor="middle" font-size="11.5" fill="#555">ric.log 48, 51 (tx) · xapp-kpm.log 11234, 11306 (rx)</text>
+</svg>
