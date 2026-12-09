@@ -59,3 +59,11 @@
      - Trace a successful UE move from the source DU to the target DU using logs and PCAP evidence.
   - delivery: [Lab 6](Lab6/Lab6.md).
   - Vote TOP3：
+
+- **LAB7: O-RAN Near-RT RIC and xApp**
+  - Assignment Information: [Lab7](https://github.com/zongyi0311/WC-course-2026/blob/main/Lab7/Lab7.md)
+  - **Deadline : 12:00, Dec. 09**
+  - Goal: 
+     - In the earlier 5G labs you connected a UE, a gNB, and the 5G Core. This lab adds the O-RAN control plane and then uses it to observe live radio measurements.
+  - delivery: [Lab 7](Lab7/Lab7.md).
+  - Vote TOP3：
